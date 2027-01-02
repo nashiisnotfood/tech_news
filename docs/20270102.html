@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI・テクノロジーニュース — 2027年01月02日 11:25 JST</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f172a;
+      --surface:   #1e293b;
+      --surface2:  #273449;
+      --border:    #334155;
+      --text:      #e2e8f0;
+      --muted:     #94a3b8;
+      --accent:    #38bdf8;
+      --ai-color:  #818cf8;
+      --tech-color:#38bdf8;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1rem 4rem;
+    }
+
+    /* ── Header ── */
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--ai-color), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    header p.meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      max-width: 1100px;
+      margin: 1.5rem auto;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .stat-pill strong { color: var(--text); }
+
+    /* ── Filter tabs ── */
+    .filter-tabs {
+      max-width: 1100px;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* ── Sections ── */
+    .news-section {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+    }
+    .section-header {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-count {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.1rem 0.6rem;
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-source {
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge-category {
+      color: #fff;
+    }
+    .card-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .card-summary {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+    .ai-summary-box {
+      background: var(--surface2);
+      border-left: 3px solid var(--ai-color);
+      border-radius: 0 8px 8px 0;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.82rem;
+      color: #c7d2fe;
+      line-height: 1.55;
+    }
+    .ai-summary-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ai-color);
+      margin-bottom: 0.3rem;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .read-more {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .read-more:hover { text-decoration: underline; }
+
+    /* ── Japanese translation block ── */
+    .ja-block {
+      background: rgba(52, 211, 153, 0.07);
+      border-left: 3px solid #34d399;
+      border-radius: 0 8px 8px 0;
+      padding: 0.6rem 0.9rem;
+      line-height: 1.55;
+    }
+    .ja-block-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #34d399;
+      margin-bottom: 0.3rem;
+    }
+    .ja-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #d1fae5;
+      margin-bottom: 0.25rem;
+    }
+    .ja-summary {
+      font-size: 0.82rem;
+      color: #a7f3d0;
+    }
+
+    /* ── No results ── */
+    .no-results {
+      max-width: 1100px;
+      margin: 3rem auto;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ AI・テクノロジーニュース</h1>
+  <p class="meta">生成日時: 2027年01月02日 11:25 JST &nbsp;|&nbsp; 取得期間: 過去 1 日間</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-pill">合計 <strong>25</strong> 件</div>
+  <div class="stat-pill">Hacker News: <strong>5</strong></div> <div class="stat-pill">MIT Technology Review: <strong>1</strong></div> <div class="stat-pill">Qiita: <strong>5</strong></div> <div class="stat-pill">TechCrunch: <strong>2</strong></div> <div class="stat-pill">The Verge: <strong>5</strong></div> <div class="stat-pill">Wired: <strong>5</strong></div> <div class="stat-pill">Zenn: <strong>2</strong></div>
+</div>
+
+<div class="filter-tabs" id="filterTabs">
+  <span class="filter-tab active" onclick="filterCards('all', this)">すべて</span>
+  <span class="filter-tab" onclick="filterCards('AI / Tech', this)">AI / Tech (1)</span> <span class="filter-tab" onclick="filterCards('Tech', this)">Tech (17)</span> <span class="filter-tab" onclick="filterCards('日本語', this)">日本語 (7)</span>
+  <span class="filter-tab" onclick="filterCards('Hacker News', this)">Hacker News (5)</span> <span class="filter-tab" onclick="filterCards('MIT Technology Review', this)">MIT Technology Review (1)</span> <span class="filter-tab" onclick="filterCards('Qiita', this)">Qiita (5)</span> <span class="filter-tab" onclick="filterCards('TechCrunch', this)">TechCrunch (2)</span> <span class="filter-tab" onclick="filterCards('The Verge', this)">The Verge (5)</span> <span class="filter-tab" onclick="filterCards('Wired', this)">Wired (5)</span> <span class="filter-tab" onclick="filterCards('Zenn', this)">Zenn (2)</span>
+</div>
+
+<section class="news-section">
+  <h2 class="section-header">📰 日本語記事 <span class="section-count">7</span></h2>
+  <div class="grid">
+  <article class="card" data-category="日本語" data-source="Zenn">
+    <div class="card-header">
+      <span class="badge badge-source">Zenn</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-02 01:42 JST</span>
+    </div>
+    <div class="card-title"><a href="https://zenn.dev/riita10069/articles/applied-ai-anything-factory-2027" target="_blank" rel="noopener">2027 年は Applied AI と Anything Factory の元年になる</a></div>
+    <div class="card-summary">記事の内容は個人の見解であり、所属組織を代表するものではありません。 あけましておめでとうございます。 2027 年もよろしくお願いします。 2026 年のうちに、Software Factory は実際の仕事で使える水準に達しましたね。 もちろん完全無人とはいきませんが、自律的にかなり高いクオリティで業務がこなせるようになっています。 私自身、日々の仕事の多くを、クラウド上で動く AI Agent に任せています。 私は EKS の上に Software Factory を作って使っています。 この仕組みは、Slack、Outlook、Issue、Sentry、CloudWatch な...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://zenn.dev/riita10069/articles/applied-ai-anything-factory-2027" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Zenn">
+    <div class="card-header">
+      <span class="badge badge-source">Zenn</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 23:43 JST</span>
+    </div>
+    <div class="card-title"><a href="https://zenn.dev/polyco/articles/cd1c9f6991aa7d" target="_blank" rel="noopener">コードベースが唯一の正なら関数型ドメインモデリングを採用したい</a></div>
+    <div class="card-summary">この関数型ドメインモデリングを教わって約 2 年 いろんなプロジェクトで採用したけど、今の AI 駆動の時代でさらに良いというか流れが来ているなと感じている 1 年半前くらいに社内で「CLINE と関数型ドメインモデリングはたぶん相性がいい」という LT をしたが、それが今確信に変わりつつあるのでゆるく布教していきたい。 最近「ドキュメントはすぐ腐るから、コードベースを唯一の正（Single Source of Truth）にしよう」という話をよく見かけるが、普通のコードは業務仕様を読み取りづらい。 コードそのものに仕様を語らせるなら関数型ドメインモデリングが有力なのでは？思っている み...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://zenn.dev/polyco/articles/cd1c9f6991aa7d" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Qiita">
+    <div class="card-header">
+      <span class="badge badge-source">Qiita</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 21:48 JST</span>
+    </div>
+    <div class="card-title"><a href="https://qiita.com/teppei19980914/items/7ac4981ac31b5d3124d0?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">年間100万PV読まれた年に、480時間かけた個人開発はユーザー0人で終わった</a></div>
+    <div class="card-summary">2026年、Qiitaは年間100万PVを超えました。同じ年に、約480時間かけた個人開発サービスはユーザー0人のまま終了しています。個人開発の継続に迷う方、AIにどこまで任せるか悩む方に向けた、1年の振り返りです。 この記事は約12分で読めます。 私のプロフィール: ...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://qiita.com/teppei19980914/items/7ac4981ac31b5d3124d0?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Qiita">
+    <div class="card-header">
+      <span class="badge badge-source">Qiita</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 17:01 JST</span>
+    </div>
+    <div class="card-title"><a href="https://qiita.com/keikeigo/items/3fb9cf2fc4bdb851b4ff?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">【個人開発】毎朝LINEに英語のニュースが届くアプリ「DailyEnglish」を作りました！【Hono/Cloudflare Workers/D1/Workers AI/Drizzle/LINE Messaging API】</a></div>
+    <div class="card-summary">はじめに こんにちは！27卒でエンジニアになる大学生です！ 普段はReact, Honoを中心にWeb開発の勉強をしています。 英語を勉強する時間がなかなか取れないので、毎朝LINEに英語のニュースが届くアプリを作ってみました！ ↓リポジトリ 英語を勉強したいけど...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://qiita.com/keikeigo/items/3fb9cf2fc4bdb851b4ff?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Qiita">
+    <div class="card-header">
+      <span class="badge badge-source">Qiita</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 16:16 JST</span>
+    </div>
+    <div class="card-title"><a href="https://qiita.com/kkwork/items/3fc6c609c520daa91050?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">AI専門部署への依頼書を書き終えたら、プロンプトができていた</a></div>
+    <div class="card-summary">AI専門部署ができた。 仕事をお願いしようとすると、自分でやったほうが早い。 仕事をお願いすると、レビューで血を見る。 そんな現場からお届けします。 全社のAI活用を推進するために、AIに詳しい人を一か所に集めて、各部門を支援する。そんな中央集権型のAI専門部署を立ち上げた...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://qiita.com/kkwork/items/3fc6c609c520daa91050?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Qiita">
+    <div class="card-header">
+      <span class="badge badge-source">Qiita</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 15:34 JST</span>
+    </div>
+    <div class="card-title"><a href="https://qiita.com/Koukyosyumei/items/74a6b19e0e87fa54a268?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">AIエージェントに行列積のバイナリを最適化させたら、最大3.4倍速くなった: NoCompiler と Lean 4 による等価性証明付き</a></div>
+    <div class="card-summary">既存のコンパイラが生成したバイナリをAIエージェントに直接編集させると、どこまで高速化できるのでしょうか。 今回は、C++の線形代数ライブラリ MTL5（Matrix Template Library 5）の行列積を、Clangの -O3 でコンパイルした後、Codex (...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://qiita.com/Koukyosyumei/items/74a6b19e0e87fa54a268?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="日本語" data-source="Qiita">
+    <div class="card-header">
+      <span class="badge badge-source">Qiita</span>
+      <span class="badge badge-category" style="background:#10b981">日本語</span>
+      <span class="card-date">2027-01-01 13:51 JST</span>
+    </div>
+    <div class="card-title"><a href="https://qiita.com/01rabbit/items/7c7e48b517f43945182a?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">セキュリティ系AIスキルの一覧本2冊をリンク先まで読んで、5本のスキルに作り直した</a></div>
+    <div class="card-summary">Xのタイムラインを眺めていると、セキュリティ向けのAIスキルを大量にまとめた無料の本を紹介する投稿を、ちらほら見かけるようになりました。気になって調べてみると、同じ著者（ecapridev氏）の一覧本が2冊ありました。1冊目のThe Hacking Skills Book...</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://qiita.com/01rabbit/items/7c7e48b517f43945182a?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section class="news-section">
+  <h2 class="section-header">🔥 人気記事 <span class="section-count">18</span></h2>
+  <div class="grid">
+  <article class="card" data-category="Tech" data-source="Hacker News">
+    <div class="card-header">
+      <span class="badge badge-source">Hacker News</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 09:52 JST</span>
+    </div>
+    <div class="card-title"><a href="https://openaudible.org/" target="_blank" rel="noopener">OpenAudible has been discontinued</a></div>
+    <div class="card-summary">Comments</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://openaudible.org/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="The Verge">
+    <div class="card-header">
+      <span class="badge badge-source">The Verge</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 06:08 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" target="_blank" rel="noopener">Plaud says a hacker may have accessed your private recordings and conversations</a></div>
+    <div class="card-summary">Has someone ever recorded you with a Plaud AI voice recorder? It&#x27;s possible that a hacker now has a complete recording, transcription, and / or AI summary of things you said. Plaud just announced a data breach, one where a hacker actually accessed the data. Plaud is one of the most popular brands of standalone […]</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Hacker News">
+    <div class="card-header">
+      <span class="badge badge-source">Hacker News</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 05:14 JST</span>
+    </div>
+    <div class="card-title"><a href="https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/" target="_blank" rel="noopener">The 1931 Joy of Cooking’s ePub is ready for your phone or e-reader</a></div>
+    <div class="card-summary">Comments</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="The Verge">
+    <div class="card-header">
+      <span class="badge badge-source">The Verge</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 03:03 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" target="_blank" rel="noopener">Google raises Pixel 11 prices by up to $350</a></div>
+    <div class="card-summary">Google has raised prices across its Pixel 11 lineup, with the 512GB model going from $1,019 to $1,099, as spotted earlier by Tom&#x27;s Guide and Droid Life. The price increases impact the Pixel 11 Pro models the most, as the price of the base Pixel 11 Pro with 256GB of storage has jumped from $1,099 […]</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="TechCrunch">
+    <div class="card-header">
+      <span class="badge badge-source">TechCrunch</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 03:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" target="_blank" rel="noopener">How to regain control of your feed if you’re sticking with social media</a></div>
+    <div class="card-summary">Quitting social media is easier said than done. But, if you&#x27;re tired of your feeds and aren&#x27;t ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Hacker News">
+    <div class="card-header">
+      <span class="badge badge-source">Hacker News</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 02:06 JST</span>
+    </div>
+    <div class="card-title"><a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener">TRELLIS.3</a></div>
+    <div class="card-summary">Comments</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="TechCrunch">
+    <div class="card-header">
+      <span class="badge badge-source">TechCrunch</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 02:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/" target="_blank" rel="noopener">SPACs are back, and robot makers are lining up to use them</a></div>
+    <div class="card-summary">Mergers with special purpose acquisition companies were a favored route to the public markets in 2026.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="The Verge">
+    <div class="card-header">
+      <span class="badge badge-source">The Verge</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-02 01:56 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic says it ‘unintentionally’ sent chat and location data to a third party</a></div>
+    <div class="card-summary">Anthropic said it &quot;unintentionally&quot; sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years. In an update on Friday, Anthropic wrote that &quot;Sift doesn&#x27;t need all this data, and we shouldn&#x27;t have sent it,&quot; as reported earlier by Axios and Business Insider. Sift&#x27;s website says it […]</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Hacker News">
+    <div class="card-header">
+      <span class="badge badge-source">Hacker News</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 23:12 JST</span>
+    </div>
+    <div class="card-title"><a href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener">Ask HN: What tools are you using to avoid AI lock in?</a></div>
+    <div class="card-summary">Comments</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="The Verge">
+    <div class="card-header">
+      <span class="badge badge-source">The Verge</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 23:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein" target="_blank" rel="noopener">Bela Lugosi’s Dracula and Boris Karloff’s Frankenstein are now in the public domain</a></div>
+    <div class="card-summary">The new year marks a new beginning - not only for you and me, but also for the trove of copyrighted works entering the public domain. This year, several notable films, books, songs, and artworks from 1931, in addition to sound recordings from 1926, are free to reuse and repurpose in the US. 2027 is […]</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Hacker News">
+    <div class="card-header">
+      <span class="badge badge-source">Hacker News</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 22:29 JST</span>
+    </div>
+    <div class="card-title"><a href="https://ooopsie.dev/" target="_blank" rel="noopener">Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer</a></div>
+    <div class="card-summary">Comments</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://ooopsie.dev/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="The Verge">
+    <div class="card-header">
+      <span class="badge badge-source">The Verge</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 22:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027" target="_blank" rel="noopener">Meet the new tech laws of 2027</a></div>
+    <div class="card-summary">As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards, rising energy costs, undisclosed AI deepfakes, and more. The laws include bans on algorithmic social media feeds for kids, demands for transparency for frontier AI model companies, and restrictions on how AI […]</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Wired">
+    <div class="card-header">
+      <span class="badge badge-source">Wired</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 21:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.wired.com/review/hyte-y50/" target="_blank" rel="noopener">Hyte Y50 Review: A PC Case With Endless Aura</a></div>
+    <div class="card-summary">Hyte brings its iconic fishbowl design under $100 with many of the top features in tow.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.wired.com/review/hyte-y50/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Wired">
+    <div class="card-header">
+      <span class="badge badge-source">Wired</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 20:34 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.wired.com/story/best-humidifiers/" target="_blank" rel="noopener">Best Humidifier for Home, Travel &amp; More (2026)</a></div>
+    <div class="card-summary">From a quiet-looking bedroom pick to a warm-mist model for cold nights, these are the humidifiers I’d use again.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.wired.com/story/best-humidifiers/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Wired">
+    <div class="card-header">
+      <span class="badge badge-source">Wired</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 20:09 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.wired.com/story/best-portable-blenders-2027/" target="_blank" rel="noopener">Best Portable Blenders of 2027: Ninja, Nutribullet</a></div>
+    <div class="card-summary">We tested eight cordless blenders on protein shakes, frozen fruit, and picnic margaritas. Only one turned ice cubes into fluffy snow without a running start.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.wired.com/story/best-portable-blenders-2027/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Wired">
+    <div class="card-header">
+      <span class="badge badge-source">Wired</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 19:30 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.wired.com/story/best-evs-coming-in-2027/" target="_blank" rel="noopener">The 17 Best EVs Coming in 2027</a></div>
+    <div class="card-summary">With a slew of new electrics from Ford, Mercedes, BMW, Slate, BYD, and Xiaomi—among others—arriving this year, EV fans are spoiled for choice. Here are the incoming rides we’re most excited about.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.wired.com/story/best-evs-coming-in-2027/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="AI / Tech" data-source="MIT Technology Review">
+    <div class="card-header">
+      <span class="badge badge-source">MIT Technology Review</span>
+      <span class="badge badge-category" style="background:#8b5cf6">AI / Tech</span>
+      <span class="card-date">2027-01-01 19:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/" target="_blank" rel="noopener">Until breathing feels good</a></div>
+    <div class="card-summary">“Potential homicide on a farm,” Huxley says from the wallscreen. “Three suspects, all of them still on site. Come on, Cu. The fresh air will do you good.” He signs it simultaneously, either to butter her up or because he has his daughter this week and his hands are in the habit. Cu’s lost track…</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  <article class="card" data-category="Tech" data-source="Wired">
+    <div class="card-header">
+      <span class="badge badge-source">Wired</span>
+      <span class="badge badge-category" style="background:#0ea5e9">Tech</span>
+      <span class="card-date">2027-01-01 19:00 JST</span>
+    </div>
+    <div class="card-title"><a href="https://www.wired.com/story/how-to-start-and-keep-a-healthy-habit/" target="_blank" rel="noopener">How to Start (and Keep) a Healthy Habit (2027)</a></div>
+    <div class="card-summary">Whether you want to run a marathon or learn to play the guitar, here’s how to set yourself up for success.</div>
+    <div class="card-footer">
+      <a class="read-more" href="https://www.wired.com/story/how-to-start-and-keep-a-healthy-habit/" target="_blank" rel="noopener">元記事を読む →</a>
+    </div>
+  </article>
+  </div>
+</section>
+
+<footer>
+  このレポートは RSS フィードから自動生成されました。AI 要約なし（--ai-summary フラグと OPENAI_API_KEY で有効化できます）。
+</footer>
+
+<script>
+  function filterCards(value, el) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (value === 'all') {
+        card.style.display = '';
+      } else {
+        const match = card.dataset.category === value || card.dataset.source === value;
+        card.style.display = match ? '' : 'none';
+      }
+    });
+    document.querySelectorAll('.news-section').forEach(section => {
+      const hasVisible = [...section.querySelectorAll('.card')].some(c => c.style.display !== 'none');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
